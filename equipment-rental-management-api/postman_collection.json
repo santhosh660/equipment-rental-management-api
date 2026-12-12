@@ -1,7 +1,8 @@
 {
   "info": {
     "name": "Equipment Rental Management API",
-    "_postman_id": "equip-rental-api",
+    "_postman_id": "equip-rental-api-v1",
+    "description": "Complete Postman collection for the Equipment Rental Management System REST API.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -16,67 +17,148 @@
   ],
   "item": [
     {
-      "name": "Health",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/health"
-      }
-    },
-    {
-      "name": "Create equipment",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-API-Key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+      "name": "System & Dashboard",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
           }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\"name\": \"Power Drill\", \"category\": \"Tools\", \"description\": \"Cordless drill\", \"total_stock\": 5, \"daily_rate\": 250}"
         },
-        "url": "{{baseUrl}}/equipment"
-      }
-    },
-    {
-      "name": "List equipment",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/equipment"
-      }
-    },
-    {
-      "name": "Create booking",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-API-Key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard"
           }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\"equipment_id\": 1, \"customer_name\": \"Asha Patel\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-23\", \"quantity\": 2}"
-        },
-        "url": "{{baseUrl}}/bookings"
-      }
+        }
+      ]
     },
     {
-      "name": "Check availability",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/availability?equipment_id=1&start_date=2026-12-20&end_date=2026-12-23&quantity=1"
-      }
+      "name": "Equipment Management",
+      "item": [
+        {
+          "name": "Create Equipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bosch Rotary Hammer Drill\",\n  \"category\": \"Power Tools\",\n  \"description\": \"Heavy-duty cordless drill with battery kit\",\n  \"total_stock\": 5,\n  \"daily_rate\": 25.0,\n  \"availability_status\": \"available\"\n}"
+            },
+            "url": "{{baseUrl}}/equipment"
+          }
+        },
+        {
+          "name": "List All Equipment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/equipment"
+          }
+        },
+        {
+          "name": "Get Equipment By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/equipment/1"
+          }
+        },
+        {
+          "name": "Update Equipment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "X-API-Key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_stock\": 6,\n  \"daily_rate\": 28.0,\n  \"availability_status\": \"available\"\n}"
+            },
+            "url": "{{baseUrl}}/equipment/1"
+          }
+        },
+        {
+          "name": "Delete Equipment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "url": "{{baseUrl}}/equipment/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability Management",
+      "item": [
+        {
+          "name": "Check Availability",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/availability?equipment_id=1&start_date=2026-12-20&end_date=2026-12-23&quantity=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["availability"],
+              "query": [
+                { "key": "equipment_id", "value": "1" },
+                { "key": "start_date", "value": "2026-12-20" },
+                { "key": "end_date", "value": "2026-12-23" },
+                { "key": "quantity", "value": "2" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Booking Management",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"equipment_id\": 1,\n  \"customer_name\": \"Asha Patel\",\n  \"customer_email\": \"asha.patel@example.com\",\n  \"start_date\": \"2026-12-20\",\n  \"end_date\": \"2026-12-23\",\n  \"quantity\": 2\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "List All Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get Booking By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings/1"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "url": "{{baseUrl}}/bookings/1/cancel"
+          }
+        }
+      ]
     }
   ]
 }
