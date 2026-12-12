@@ -261,6 +261,10 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 .\start_server.ps1
 ```
 
+### Option C: VS Code Built-in Run / Tasks
+1. Open `d:\equipment rental\equipment-rental-management-api` in VS Code.
+2. Press **`F5`** (uses `.vscode/launch.json`) to launch and debug the FastAPI server, **or** open `Terminal -> Run Task...` and choose **`Start FastAPI Server`** or **`Run Pytest Suite`** (`.vscode/tasks.json`).
+
 ### Application URLs
 - **Frontend Web Dashboard:** `http://127.0.0.1:8000`
 - **Swagger UI Documentation:** `http://127.0.0.1:8000/docs`

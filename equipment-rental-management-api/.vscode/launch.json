@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI: Run Equipment Rental API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--reload"
+      ],
+      "jinja": true,
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "API_KEY": "dev-secret-change-me",
+        "DATABASE_URL": "sqlite:///./equipment_rental.db",
+        "SEED_SAMPLE_DATA": "true"
+      }
+    }
+  ]
+}
