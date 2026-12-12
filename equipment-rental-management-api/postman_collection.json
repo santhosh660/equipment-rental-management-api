@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Equipment Rental Management API",
+    "_postman_id": "equip-rental-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "apiKey",
+      "value": "dev-secret-change-me"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create equipment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Power Drill\", \"category\": \"Tools\", \"description\": \"Cordless drill\", \"total_stock\": 5, \"daily_rate\": 250}"
+        },
+        "url": "{{baseUrl}}/equipment"
+      }
+    },
+    {
+      "name": "List equipment",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/equipment"
+      }
+    },
+    {
+      "name": "Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"equipment_id\": 1, \"customer_name\": \"Asha Patel\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-23\", \"quantity\": 2}"
+        },
+        "url": "{{baseUrl}}/bookings"
+      }
+    },
+    {
+      "name": "Check availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/availability?equipment_id=1&start_date=2026-12-20&end_date=2026-12-23&quantity=1"
+      }
+    }
+  ]
+}
